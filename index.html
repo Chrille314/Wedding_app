@@ -3,38 +3,871 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>My First Git Project</title>
+    <meta name="theme-color" content="#f7f4ee">
+    <title>Gather | Wedding seating planner</title>
     <style>
+      :root {
+        color-scheme: light;
+        --ink: #26352f;
+        --muted: #6f7d75;
+        --green: #315d4a;
+        --green-dark: #244737;
+        --green-soft: #e9f0e9;
+        --paper: #fffefa;
+        --canvas: #f7f4ee;
+        --line: #e5e3d9;
+        --rose: #a65d61;
+        --shadow: 0 12px 35px rgba(38, 53, 47, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
       body {
-        max-width: 42rem;
-        margin: 3rem auto;
-        padding: 0 1rem;
-        color: #243247;
-        font-family: system-ui, sans-serif;
-        line-height: 1.6;
+        min-width: 320px;
+        margin: 0;
+        color: var(--ink);
+        background: var(--canvas);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .page {
+        width: min(100% - 2rem, 1080px);
+        margin: 0 auto;
+        padding: 2.5rem 0 4rem;
+      }
+
+      .topline {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 2.5rem;
+        color: var(--green);
+        font-size: 0.82rem;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 2rem;
+        height: 2rem;
+        place-items: center;
+        border-radius: 50%;
+        color: white;
+        background: var(--green);
+        font-family: Georgia, serif;
+        font-size: 1.15rem;
+        font-weight: 400;
+      }
+
+      .hero {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 1.75rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 0.35rem;
+        color: var(--rose);
+        font-size: 0.76rem;
+        font-weight: 750;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
       }
 
       h1 {
-        color: #176b57;
+        margin-bottom: 0.45rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 1.05;
       }
 
-      li {
-        margin: 0.35rem 0;
+      .intro {
+        max-width: 36rem;
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .save-note {
+        flex: 0 0 auto;
+        padding: 0.55rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--muted);
+        background: rgba(255, 254, 250, 0.75);
+        font-size: 0.8rem;
+      }
+
+      .status {
+        min-height: 1.5rem;
+        margin: 0 0 1.1rem;
+        color: var(--green);
+        font-size: 0.9rem;
+      }
+
+      .status.error {
+        color: #9a3838;
+      }
+
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        overflow: hidden;
+        margin-bottom: 1.5rem;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--line);
+      }
+
+      .summary-item {
+        padding: 1rem 1.25rem;
+        background: var(--paper);
+      }
+
+      .summary-number {
+        display: block;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.7rem;
+        line-height: 1.2;
+      }
+
+      .summary-label {
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .setup-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .panel,
+      .table-card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .panel {
+        padding: 1.25rem;
+      }
+
+      .panel h2,
+      .section-heading h2 {
+        margin-bottom: 0.2rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.45rem;
+        font-weight: 500;
+      }
+
+      .panel-copy {
+        margin-bottom: 1rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      .form-row {
+        display: flex;
+        align-items: end;
+        gap: 0.65rem;
+      }
+
+      .field {
+        display: grid;
+        flex: 1;
+        gap: 0.35rem;
+        min-width: 0;
+      }
+
+      .field label,
+      .guest-controls label {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 650;
+      }
+
+      input,
+      select {
+        min-width: 0;
+        height: 2.75rem;
+        padding: 0 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--ink);
+        background: #fff;
+      }
+
+      input:focus,
+      select:focus,
+      button:focus-visible {
+        outline: 3px solid rgba(49, 93, 74, 0.22);
+        outline-offset: 2px;
+      }
+
+      .field-small {
+        flex: 0 0 6.5rem;
+      }
+
+      .button {
+        min-height: 2.75rem;
+        padding: 0.6rem 1rem;
+        border: 1px solid var(--green);
+        border-radius: 8px;
+        color: white;
+        background: var(--green);
+        font-weight: 700;
+        transition: background 120ms ease, border-color 120ms ease;
+      }
+
+      .button:hover {
+        border-color: var(--green-dark);
+        background: var(--green-dark);
+      }
+
+      .button-secondary {
+        min-height: 2.25rem;
+        padding: 0.35rem 0.65rem;
+        border-color: var(--line);
+        color: var(--muted);
+        background: transparent;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .button-secondary:hover {
+        border-color: #d8bfc0;
+        color: #8a4449;
+        background: #fbf4f2;
+      }
+
+      .plan-section {
+        margin-top: 2.2rem;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .section-heading p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .guest-list {
+        display: grid;
+        gap: 0.55rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .guest-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.7rem 0.8rem 0.7rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper);
+      }
+
+      .guest-name {
+        overflow-wrap: anywhere;
+        font-weight: 650;
+      }
+
+      .guest-controls {
+        display: flex;
+        align-items: end;
+        gap: 0.6rem;
+      }
+
+      .guest-controls select {
+        width: min(13rem, 38vw);
+        height: 2.4rem;
+        font-size: 0.86rem;
+      }
+
+      .guest-controls .button-secondary {
+        min-height: 2.4rem;
+      }
+
+      .empty-state {
+        padding: 1.5rem;
+        border: 1px dashed #d8d8cc;
+        border-radius: 12px;
+        color: var(--muted);
+        background: rgba(255, 254, 250, 0.6);
+        text-align: center;
+      }
+
+      .empty-state p {
+        margin: 0;
+      }
+
+      .table-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+        gap: 0.9rem;
+      }
+
+      .table-card {
+        padding: 1rem;
+      }
+
+      .table-card-header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .table-card h3 {
+        margin-bottom: 0.65rem;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 1.25rem;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+
+      .capacity-label {
+        flex: 0 0 auto;
+        padding: 0.25rem 0.5rem;
+        border-radius: 999px;
+        color: var(--green);
+        background: var(--green-soft);
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .capacity-track {
+        height: 5px;
+        overflow: hidden;
+        margin-bottom: 0.8rem;
+        border-radius: 99px;
+        background: #edf0e9;
+      }
+
+      .capacity-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: #6f9879;
+      }
+
+      .seated-list {
+        display: grid;
+        gap: 0.35rem;
+        min-height: 2rem;
+        margin: 0 0 0.9rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .seated-list li {
+        padding: 0.35rem 0;
+        border-bottom: 1px solid #f0eee7;
+        font-size: 0.88rem;
+        overflow-wrap: anywhere;
+      }
+
+      .table-empty {
+        padding: 0.35rem 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      @media (max-width: 700px) {
+        .page {
+          padding-top: 1.5rem;
+        }
+
+        .topline {
+          margin-bottom: 1.8rem;
+        }
+
+        .hero {
+          align-items: start;
+          flex-direction: column;
+          gap: 0.8rem;
+        }
+
+        .setup-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .page {
+          width: min(100% - 1.25rem, 1080px);
+        }
+
+        .summary-item {
+          padding: 0.8rem 0.65rem;
+        }
+
+        .summary-number {
+          font-size: 1.4rem;
+        }
+
+        .summary-label {
+          font-size: 0.69rem;
+        }
+
+        .panel {
+          padding: 1rem;
+        }
+
+        .form-row {
+          align-items: stretch;
+          flex-wrap: wrap;
+        }
+
+        .form-row .field {
+          flex-basis: 100%;
+        }
+
+        .form-row .field-small {
+          flex: 1;
+        }
+
+        .guest-row {
+          align-items: start;
+          flex-direction: column;
+          gap: 0.55rem;
+        }
+
+        .guest-controls {
+          width: 100%;
+        }
+
+        .guest-controls select {
+          width: 100%;
+        }
+
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+          gap: 0.2rem;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>Hello, Git!</h1>
-      <p>This is my first practice project. I’m learning how to save changes
-        with Git and share my work on GitHub.</p>
+    <main class="page">
+      <div class="topline">
+        <span class="brand-mark" aria-hidden="true">g</span>
+        <span>Gather</span>
+      </div>
 
-      <h2>Things I want to learn</h2>
-      <ul>
-        <li>Track changes with Git</li>
-        <li>Make my first commit</li>
-        <li>Publish a private repository on GitHub</li>
-      </ul>
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Wedding seating planner</p>
+          <h1>A place for everyone.</h1>
+          <p class="intro">Add your guests, set up your tables, and make a seating plan that feels just right.</p>
+        </div>
+        <span class="save-note">Saved in this browser</span>
+      </header>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section class="summary" aria-label="Plan summary">
+        <div class="summary-item">
+          <span id="guest-count" class="summary-number">0</span>
+          <span class="summary-label">Guests</span>
+        </div>
+        <div class="summary-item">
+          <span id="table-count" class="summary-number">0</span>
+          <span class="summary-label">Tables</span>
+        </div>
+        <div class="summary-item">
+          <span id="seats-left" class="summary-number">0</span>
+          <span class="summary-label">Open seats</span>
+        </div>
+      </section>
+
+      <section class="setup-grid" aria-label="Add guests and tables">
+        <div class="panel">
+          <h2>Add a guest</h2>
+          <p class="panel-copy">Start with one guest at a time. You can seat them whenever you’re ready.</p>
+          <form id="guest-form" class="form-row">
+            <div class="field">
+              <label for="guest-name">Guest name</label>
+              <input id="guest-name" name="guestName" type="text" maxlength="80" placeholder="e.g. Alex Morgan" required>
+            </div>
+            <button class="button" type="submit">Add guest</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Add a table</h2>
+          <p class="panel-copy">Give each table a name and the number of seats available.</p>
+          <form id="table-form" class="form-row">
+            <div class="field">
+              <label for="table-name">Table name</label>
+              <input id="table-name" name="tableName" type="text" maxlength="40" value="Table 1" required>
+            </div>
+            <div class="field field-small">
+              <label for="table-seats">Seats</label>
+              <input id="table-seats" name="seats" type="number" min="1" step="1" value="8" required>
+            </div>
+            <button class="button" type="submit">Add table</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="plan-section" aria-labelledby="guests-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="guests-heading">Guest list</h2>
+            <p>Choose a table for each guest. Full tables are unavailable.</p>
+          </div>
+        </div>
+        <div id="guest-empty" class="empty-state">
+          <p>Your guest list will appear here. Add a guest to get started.</p>
+        </div>
+        <ul id="guest-list" class="guest-list"></ul>
+      </section>
+
+      <section class="plan-section" aria-labelledby="tables-heading">
+        <div class="section-heading">
+          <div>
+            <h2 id="tables-heading">Your tables</h2>
+            <p>See who’s seated at each table and how many seats are left.</p>
+          </div>
+        </div>
+        <div id="table-empty" class="empty-state">
+          <p>Add a table to start laying out your plan.</p>
+        </div>
+        <div id="table-grid" class="table-grid"></div>
+      </section>
     </main>
+
+    <script>
+      const STORAGE_KEY = "gather-wedding-seating-plan";
+      const emptyState = () => ({ guests: [], tables: [] });
+      const statusElement = document.querySelector("#status");
+      let canSave = true;
+      let state = loadState();
+
+      const guestForm = document.querySelector("#guest-form");
+      const guestNameInput = document.querySelector("#guest-name");
+      const tableForm = document.querySelector("#table-form");
+      const tableNameInput = document.querySelector("#table-name");
+      const tableSeatsInput = document.querySelector("#table-seats");
+      const guestList = document.querySelector("#guest-list");
+      const guestEmpty = document.querySelector("#guest-empty");
+      const tableGrid = document.querySelector("#table-grid");
+      const tableEmpty = document.querySelector("#table-empty");
+
+      function isValidState(value) {
+        return value
+          && Array.isArray(value.guests)
+          && Array.isArray(value.tables)
+          && value.guests.every((guest) => guest
+            && typeof guest.id === "string"
+            && typeof guest.name === "string"
+            && (guest.tableId === null || typeof guest.tableId === "string"))
+          && value.tables.every((table) => table
+            && typeof table.id === "string"
+            && typeof table.name === "string"
+            && Number.isSafeInteger(table.seats)
+            && table.seats > 0);
+      }
+
+      function loadState() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === null) {
+            return emptyState();
+          }
+
+          const parsed = JSON.parse(saved);
+          if (!isValidState(parsed)) {
+            throw new Error("The saved plan has an unexpected format.");
+          }
+          return parsed;
+        } catch (error) {
+          canSave = false;
+          showStatus("The saved plan could not be loaded. Changes in this session will not overwrite it.", true);
+          return emptyState();
+        }
+      }
+
+      function showStatus(message, isError) {
+        statusElement.textContent = message;
+        statusElement.classList.toggle("error", Boolean(isError));
+      }
+
+      function createId() {
+        return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function guestCountAtTable(tableId) {
+        return state.guests.filter((guest) => guest.tableId === tableId).length;
+      }
+
+      function saveAndRender(successMessage) {
+        if (canSave) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            showStatus(successMessage || "Plan saved in this browser.", false);
+          } catch (error) {
+            canSave = false;
+            showStatus("Your change is on screen, but the plan could not be saved in this browser.", true);
+          }
+        }
+        render();
+      }
+
+      function renderGuests() {
+        guestList.replaceChildren();
+        guestEmpty.hidden = state.guests.length > 0;
+
+        for (const guest of state.guests) {
+          const row = document.createElement("li");
+          row.className = "guest-row";
+
+          const name = document.createElement("span");
+          name.className = "guest-name";
+          name.textContent = guest.name;
+
+          const controls = document.createElement("div");
+          controls.className = "guest-controls";
+
+          const label = document.createElement("label");
+          label.className = "visually-hidden";
+          label.htmlFor = `table-select-${guest.id}`;
+          label.textContent = `Table for ${guest.name}`;
+
+          const select = document.createElement("select");
+          select.id = `table-select-${guest.id}`;
+          select.setAttribute("aria-label", `Table for ${guest.name}`);
+
+          const unassignedOption = document.createElement("option");
+          unassignedOption.value = "";
+          unassignedOption.textContent = "Not seated";
+          select.append(unassignedOption);
+
+          for (const table of state.tables) {
+            const option = document.createElement("option");
+            option.value = table.id;
+            option.textContent = `${table.name} (${guestCountAtTable(table.id)}/${table.seats})`;
+            option.disabled = guestCountAtTable(table.id) >= table.seats && guest.tableId !== table.id;
+            option.selected = guest.tableId === table.id;
+            select.append(option);
+          }
+
+          select.addEventListener("change", () => {
+            const nextTableId = select.value || null;
+            const targetTable = state.tables.find((table) => table.id === nextTableId);
+
+            if (targetTable
+              && guest.tableId !== targetTable.id
+              && guestCountAtTable(targetTable.id) >= targetTable.seats) {
+              showStatus(`${targetTable.name} is full. Choose another table or add seats.`, true);
+              render();
+              return;
+            }
+
+            guest.tableId = nextTableId;
+            saveAndRender(`${guest.name}’s seating assignment was saved.`);
+          });
+
+          const removeButton = document.createElement("button");
+          removeButton.className = "button button-secondary";
+          removeButton.type = "button";
+          removeButton.textContent = "Remove";
+          removeButton.setAttribute("aria-label", `Remove ${guest.name}`);
+          removeButton.addEventListener("click", () => {
+            if (!window.confirm(`Remove ${guest.name} from the guest list?`)) {
+              return;
+            }
+            state.guests = state.guests.filter((item) => item.id !== guest.id);
+            saveAndRender(`${guest.name} was removed.`);
+          });
+
+          controls.append(label, select, removeButton);
+          row.append(name, controls);
+          guestList.append(row);
+        }
+      }
+
+      function renderTables() {
+        tableGrid.replaceChildren();
+        tableEmpty.hidden = state.tables.length > 0;
+
+        for (const table of state.tables) {
+          const seatedGuests = state.guests.filter((guest) => guest.tableId === table.id);
+          const card = document.createElement("article");
+          card.className = "table-card";
+
+          const header = document.createElement("div");
+          header.className = "table-card-header";
+
+          const heading = document.createElement("h3");
+          heading.textContent = table.name;
+
+          const capacity = document.createElement("span");
+          capacity.className = "capacity-label";
+          capacity.textContent = `${seatedGuests.length} / ${table.seats} seats`;
+          header.append(heading, capacity);
+
+          const track = document.createElement("div");
+          track.className = "capacity-track";
+          track.setAttribute("role", "progressbar");
+          track.setAttribute("aria-label", `Seats filled at ${table.name}`);
+          track.setAttribute("aria-valuemin", "0");
+          track.setAttribute("aria-valuemax", String(table.seats));
+          track.setAttribute("aria-valuenow", String(seatedGuests.length));
+
+          const fill = document.createElement("div");
+          fill.className = "capacity-fill";
+          fill.style.width = `${Math.min(100, seatedGuests.length / table.seats * 100)}%`;
+          track.append(fill);
+
+          const seatedList = document.createElement("ul");
+          seatedList.className = "seated-list";
+          if (seatedGuests.length === 0) {
+            const empty = document.createElement("li");
+            empty.className = "table-empty";
+            empty.textContent = "No guests seated yet";
+            seatedList.append(empty);
+          } else {
+            for (const guest of seatedGuests) {
+              const item = document.createElement("li");
+              item.textContent = guest.name;
+              seatedList.append(item);
+            }
+          }
+
+          const removeButton = document.createElement("button");
+          removeButton.className = "button button-secondary";
+          removeButton.type = "button";
+          removeButton.textContent = "Remove table";
+          removeButton.setAttribute("aria-label", `Remove ${table.name}`);
+          removeButton.addEventListener("click", () => {
+            if (!window.confirm(`Remove ${table.name}? Its guests will become unseated.`)) {
+              return;
+            }
+            state.guests = state.guests.map((guest) => guest.tableId === table.id
+              ? { ...guest, tableId: null }
+              : guest);
+            state.tables = state.tables.filter((item) => item.id !== table.id);
+            saveAndRender(`${table.name} was removed. Its guests are now unseated.`);
+          });
+
+          card.append(header, track, seatedList, removeButton);
+          tableGrid.append(card);
+        }
+      }
+
+      function renderSummary() {
+        const assigned = state.guests.filter((guest) => state.tables.some((table) => table.id === guest.tableId)).length;
+        const totalSeats = state.tables.reduce((total, table) => total + table.seats, 0);
+        document.querySelector("#guest-count").textContent = String(state.guests.length);
+        document.querySelector("#table-count").textContent = String(state.tables.length);
+        document.querySelector("#seats-left").textContent = String(Math.max(0, totalSeats - assigned));
+      }
+
+      function render() {
+        renderSummary();
+        renderGuests();
+        renderTables();
+      }
+
+      function nextTableName() {
+        let number = state.tables.length + 1;
+        while (state.tables.some((table) => table.name === `Table ${number}`)) {
+          number += 1;
+        }
+        return `Table ${number}`;
+      }
+
+      guestForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = guestNameInput.value.trim();
+        if (!name) {
+          showStatus("Enter a guest name before adding them.", true);
+          guestNameInput.focus();
+          return;
+        }
+
+        state.guests.push({ id: createId(), name, tableId: null });
+        guestForm.reset();
+        guestNameInput.focus();
+        saveAndRender(`${name} was added to the guest list.`);
+      });
+
+      tableForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = tableNameInput.value.trim();
+        const seats = Number(tableSeatsInput.value);
+
+        if (!name) {
+          showStatus("Enter a table name before adding it.", true);
+          tableNameInput.focus();
+          return;
+        }
+        if (!Number.isSafeInteger(seats) || seats < 1) {
+          showStatus("Enter a whole number of seats greater than zero.", true);
+          tableSeatsInput.focus();
+          return;
+        }
+
+        state.tables.push({ id: createId(), name, seats });
+        tableForm.reset();
+        tableNameInput.value = nextTableName();
+        tableSeatsInput.value = "8";
+        tableNameInput.focus();
+        saveAndRender(`${name} was added with ${seats} seats.`);
+      });
+
+      render();
+    </script>
   </body>
 </html>
